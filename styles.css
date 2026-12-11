@@ -30,9 +30,9 @@ p { margin: 0; }
 .entrance-glow { position: absolute; width: min(80vw, 700px); aspect-ratio: 1; bottom: -40%; border-radius: 50%; background: #fa6220; filter: blur(115px); opacity: .7; animation: fire-glow 5s ease-in-out infinite alternate; }
 .entrance-content { position: relative; z-index: 2; display: flex; align-items: center; flex-direction: column; text-align: center; margin-top: -20px; }
 .entrance-content .eyebrow { color: #efb89a; margin: 0 0 38px; }
-.enter-button { position: relative; isolation: isolate; width: 230px; height: 230px; display: flex; justify-content: center; align-items: flex-end; padding: 0 0 26px; color: #ffead8; background: #210a07; border: 3px solid #a74821; border-radius: 50%; box-shadow: 0 0 0 6px #42160e, 0 0 0 8px #db642e, 0 0 70px rgba(255, 96, 29, .48); cursor: pointer; font-size: 10px; font-weight: 700; letter-spacing: .2em; transition: transform .25s, box-shadow .25s; }
-.enter-button::before { content: ""; position: absolute; z-index: -1; inset: -14px; border-radius: 50%; background: conic-gradient(from 25deg, #45150d, #ef6a25, #641a0d, #ffae46, #4a160e, #d44215, #45150d); box-shadow: 0 0 24px #e6511b80; }
-.enter-button img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; animation: ram-glow 5s ease-in-out infinite alternate; }
+.enter-button { position: relative; isolation: isolate; width: 250px; height: 250px; display: flex; justify-content: center; align-items: flex-end; padding: 0 0 28px; color: #ffead8; background: #210a07; border: 3px solid #a74821; border-radius: 50%; box-shadow: 0 0 0 6px #42160e, 0 0 0 8px #db642e, 0 0 70px rgba(255, 96, 29, .48); cursor: pointer; font-size: 10px; font-weight: 700; letter-spacing: .2em; transform: scale(.92); transition: transform .4s cubic-bezier(.34, 1.56, .64, 1), box-shadow .4s ease; }
+.enter-button::before { content: ""; position: absolute; z-index: -1; inset: -14px; border-radius: 50%; background: conic-gradient(from 25deg, #45150d, #ef6a25, #641a0d, #ffae46, #4a160e, #d44215, #45150d); box-shadow: 0 0 24px #e6511b80; transition: transform .4s cubic-bezier(.34, 1.56, .64, 1); }
+.enter-button img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; animation: ram-glow 5s ease-in-out infinite alternate; transition: transform .4s cubic-bezier(.34, 1.56, .64, 1); }
 .ram-heat { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; mix-blend-mode: screen; background: radial-gradient(ellipse at 29% 42%, #f84b1738, transparent 26%), radial-gradient(ellipse at 70% 38%, #ff781f42, transparent 25%), radial-gradient(ellipse at 50% 67%, #e637123d, transparent 25%); animation: heat-shimmer 4s ease-in-out infinite alternate; }
 .ram-flames { position: absolute; inset: 0; overflow: hidden; border-radius: 50%; pointer-events: none; mix-blend-mode: screen; }
 .ram-flames span { position: absolute; left: var(--x); top: var(--y); width: var(--width, 5%); height: var(--height, 15%); border-radius: 70% 10% 65% 35%; background: radial-gradient(ellipse at 50% 85%, #ffe1a0 0%, #ff8a2c 18%, #dd3b10aa 42%, transparent 72%); filter: blur(.7px); transform-origin: 50% 90%; animation: horn-flame var(--duration, 3.8s) ease-in-out var(--delay, 0s) infinite alternate; }
@@ -45,7 +45,9 @@ p { margin: 0; }
 .ram-flames span:nth-child(7) { --x: 46%; --y: 40%; --width: 4%; --height: 12%; --delay: -2s; }
 .ram-flames span:nth-child(8) { --x: 52%; --y: 54%; --width: 3%; --height: 10%; --duration: 4.3s; --delay: -3s; }
 .enter-label { position: relative; padding: 7px 12px; border-radius: 20px; background: rgba(25, 5, 3, .82); }
-.enter-button:hover { transform: scale(1.05); box-shadow: 0 0 0 6px #42160e, 0 0 0 8px #ff9a4e, 0 0 90px rgba(255, 96, 29, .7); }
+.enter-button:hover, .enter-button:focus-visible { transform: scale(1) translateY(-12px); box-shadow: 0 0 0 6px #42160e, 0 0 0 8px #ff9a4e, 0 0 110px rgba(255, 96, 29, .8), 0 32px 48px -18px rgba(0, 0, 0, .7); }
+.enter-button:hover img, .enter-button:focus-visible img { transform: scale(1.1); }
+.enter-button:hover::before, .enter-button:focus-visible::before { transform: scale(1.14); }
 .entrance-caption, .entrance-bottom { font-size: 9px; font-weight: 700; letter-spacing: .18em; }
 .entrance-caption { margin: 35px 0 0; color: #eaa581; }
 .entrance-bottom { position: absolute; z-index: 2; bottom: 25px; color: #d59275; text-align: center; }
