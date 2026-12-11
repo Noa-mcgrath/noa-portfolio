@@ -4,7 +4,7 @@ Open `index.html` in a browser to view the site. No installation or build step i
 
 ## Make it yours
 
-- In `index.html`, replace the two project placeholders with your project titles and descriptions. You can replace each decorative project image with a screenshot and add a link to the live project or its code.
+- In `index.html`, replace the three placeholders in the work list with your project titles and descriptions, and point each item's link at the live project or its code.
 - Replace the placeholder in the “Kind words” section with real client feedback and the client's name, with their permission.
 - Update the contact section with your preferred email address or other contact link so recruiters and clients can reach you.
 - Edit the introduction and colors to make them feel more like you. Colors are defined near the top of `styles.css`.
