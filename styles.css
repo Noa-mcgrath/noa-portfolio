@@ -98,7 +98,11 @@ p { margin: 0; }
 .header nav .cta:hover { background: var(--ink); color: var(--paper); }
 
 .hero { padding: 110px 6% 90px; border-bottom: 1px solid var(--line); }
-.hero, main section { background: rgba(244, 241, 234, .55); backdrop-filter: blur(2px); }
+.hero, main section { background: rgba(244, 241, 234, .32); backdrop-filter: blur(1px); }
+/* soft paper glow keeps text readable over the vivid background */
+.hero h1, .hero-label, .section-head .label, .section-head h2 { text-shadow: 0 0 6px var(--paper), 0 1px 12px var(--paper), 0 0 22px var(--paper), 0 0 34px var(--paper); }
+.hero-label { display: inline-block; padding: 9px 14px; border-radius: 20px; background: rgba(244, 241, 234, .72); }
+.hero-row > p { padding: 16px 19px; border-radius: 14px; background: rgba(244, 241, 234, .78); color: #555047; }
 .hero .label { color: #8d867a; display: flex; align-items: center; gap: 12px; }
 .hero .label b { color: var(--mist); font-size: 14px; }
 .hero h1 { margin: 30px 0 0; font-size: clamp(54px, 7.2vw, 118px); line-height: 1.02; }
@@ -131,7 +135,7 @@ html:not(.js) .sign-card { max-width: none; margin-left: 10px; padding: 13px 22p
 
 main section { padding: 100px 6%; border-bottom: 1px solid var(--line); }
 .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 55px; }
-.section-head .label { color: #8d867a; }
+.section-head .label { color: #5d574c; }
 .section-head .label b { color: var(--mist); margin-right: 10px; }
 .section-head h2 { font-size: clamp(38px, 4.4vw, 64px); }
 .section-head h2 em { color: var(--mist); }
