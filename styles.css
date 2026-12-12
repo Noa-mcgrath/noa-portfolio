@@ -139,7 +139,7 @@ main section { padding: 100px 6%; border-bottom: 1px solid var(--line); }
 .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 30px; }
 .project-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #faf8f2; }
 .site-preview { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #ece7db; border-bottom: 1px solid var(--line); }
-.site-preview iframe { width: 333.34%; height: 333.34%; border: 0; transform: scale(.3); transform-origin: 0 0; pointer-events: none; }
+.site-preview img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 .site-preview .placeholder { display: grid; place-items: center; height: 100%; }
 .site-preview .placeholder .label { color: #8d867a; }
 .site-preview .placeholder b { color: var(--mist); margin-left: 8px; }
