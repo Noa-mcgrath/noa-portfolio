@@ -8,6 +8,7 @@
   --fire: #ff5a3c;       /* aries coral */
   --fire-soft: #fbe3d8;  /* aries pale coral */
   --moss: #6b7c50;       /* capricorn earthy green */
+  --moss-deep: #46532f;  /* darker moss for text on the open background */
   --moss-soft: #e3e8d7;  /* capricorn pale green */
 }
 
@@ -108,7 +109,7 @@ p { margin: 0; }
 .hero h1 { margin: 30px 0 0; font-size: clamp(54px, 7.2vw, 118px); line-height: 1.02; }
 .hero h1 .fire { color: var(--fire); }
 .hero h1 .soft { font-style: italic; color: var(--mist); }
-.hero h1 .earth { color: var(--moss); }
+.hero h1 .earth { color: var(--moss-deep); }
 .hero-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-top: 55px; flex-wrap: wrap; }
 .hero-row p { max-width: 400px; color: #6d675c; font-size: 15px; line-height: 1.8; }
 .big-three { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
