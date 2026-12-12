@@ -60,9 +60,18 @@
           <div class="hero-row">
             <p>Thoughtful, user-friendly websites with personality. Minimal where it matters, playful where it counts.</p>
             <div class="big-three" aria-label="Aries sun, Gemini moon, Capricorn rising">
-              <span class="sun"><b class="glyph" aria-hidden="true">♈︎</b> ARIES SUN</span>
-              <span class="moon"><b class="glyph" aria-hidden="true">♊︎</b> GEMINI MOON</span>
-              <span class="rising"><b class="glyph" aria-hidden="true">♑︎</b> CAPRICORN RISING</span>
+              <div class="sign sun">
+                <button class="sign-toggle" type="button" aria-expanded="false" aria-controls="card-sun" aria-label="Reveal sun sign"><img src="assets/icon-sun.png" alt=""></button>
+                <span class="sign-card" id="card-sun"><b class="glyph" aria-hidden="true">♈︎</b> ARIES SUN</span>
+              </div>
+              <div class="sign moon">
+                <button class="sign-toggle" type="button" aria-expanded="false" aria-controls="card-moon" aria-label="Reveal moon sign"><img src="assets/icon-moon.png" alt=""></button>
+                <span class="sign-card" id="card-moon"><b class="glyph" aria-hidden="true">♊︎</b> GEMINI MOON</span>
+              </div>
+              <div class="sign rising">
+                <button class="sign-toggle" type="button" aria-expanded="false" aria-controls="card-rising" aria-label="Reveal rising sign"><img src="assets/icon-earth.png" alt=""></button>
+                <span class="sign-card" id="card-rising"><b class="glyph" aria-hidden="true">♑︎</b> CAPRICORN RISING</span>
+              </div>
             </div>
           </div>
         </section>
@@ -133,9 +142,19 @@
         <section class="contact" id="contact" aria-labelledby="contact-title">
           <p class="label"><i aria-hidden="true">♈︎</i> HAVE SOMETHING IN MIND?</p>
           <h2 id="contact-title">Let's make something<br><em>curious</em> &amp; <span class="fire">bold.</span></h2>
-          <p>Thanks for stopping by. Contact details are coming soon.</p>
-          <a class="btn" href="#top">START A PROJECT ↗</a>
+          <p>Thanks for stopping by — tap below for my phone and email.</p>
+          <button class="btn" id="start-project" type="button">START A PROJECT ↗</button>
         </section>
+
+        <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-dialog-title">
+          <button class="dialog-close" id="dialog-close" type="button" aria-label="Close contact details">✕</button>
+          <p class="label"><i aria-hidden="true">♈︎</i> LET'S TALK</p>
+          <h3 id="contact-dialog-title">Reach me <em>directly.</em></h3>
+          <div class="contact-links">
+            <a href="sms:+15188591601"><span class="label">TEXT</span> (518) 859-1601</a>
+            <a href="mailto:mcgrathnoa.15@gmail.com"><span class="label">EMAIL</span> mcgrathnoa.15@gmail.com</a>
+          </div>
+        </dialog>
       </main>
 
       <footer>
