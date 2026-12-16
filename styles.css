@@ -184,6 +184,10 @@ main section { padding: 100px 6%; border-bottom: 1px solid var(--line); }
 .review-card blockquote::after { content: "”"; color: var(--mist); }
 .review-card .reviewer { margin-top: auto; padding-top: 10px; color: #8d867a; font-size: 10px; font-weight: 700; letter-spacing: .22em; }
 .review-card .reviewer i { font-style: normal; color: var(--mist); margin-right: 8px; }
+.review-attribution { margin-top: auto; padding-top: 10px; }
+.review-attribution .reviewer { margin: 0; padding: 0; }
+.review-meta { margin: 6px 0 0; color: #8d867a; font-size: 12px; }
+.review-meta a { color: inherit; }
 
 .contact { text-align: center; background: var(--ink); color: #f6efe3; border-bottom: none; padding: 120px 6%; }
 .contact .label { color: #9d968a; }
