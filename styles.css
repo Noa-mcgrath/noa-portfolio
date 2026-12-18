@@ -189,8 +189,8 @@ main section { padding: 100px 6%; border-bottom: 1px solid var(--line); }
 .zodiac-band { padding: 70px 6% 80px; border-bottom: 1px solid var(--line); text-align: center; }
 .zodiac-band .label { color: #8d867a; }
 .zodiac-band .label i { font-style: normal; color: var(--mist); margin-right: 8px; }
-.zodiac-band ul { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 18px 2.2%; margin: 36px 0 0; padding: 0; list-style: none; }
-.zodiac-band li { flex: 0 0 auto; width: clamp(56px, 6vw, 84px); }
+.zodiac-band ul { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 18px 1.5%; margin: 36px 0 0; padding: 0; list-style: none; }
+.zodiac-band li { flex: 0 0 auto; width: clamp(52px, 5.6vw, 84px); }
 .zodiac-band img { display: block; width: 100%; height: auto; opacity: .45; transition: opacity .25s ease, transform .25s ease; }
 .zodiac-band li.mine img { opacity: .95; }
 .zodiac-band li:hover img { opacity: 1; transform: translateY(-3px); }
@@ -207,6 +207,13 @@ main section { padding: 100px 6%; border-bottom: 1px solid var(--line); }
 .review-attribution .reviewer { margin: 0; padding: 0; }
 .review-meta { margin: 6px 0 0; color: #8d867a; font-size: 12px; }
 .review-meta a { color: inherit; }
+
+/* panoramic landscape bridging the paper sections into the dark contact block */
+.elemental-strip { position: relative; height: clamp(220px, 34vw, 420px); overflow: hidden; background: var(--ink); }
+.elemental-strip img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 58%; }
+.elemental-strip::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, var(--paper) 0%, rgba(244, 241, 234, 0) 22%, rgba(33, 30, 25, 0) 72%, var(--ink) 100%); }
+.elemental-strip .label { position: absolute; left: 0; right: 0; bottom: 26px; margin: 0; text-align: center; color: #f6efe3; text-shadow: 0 1px 10px rgba(0, 0, 0, .6); }
+.elemental-strip .label i { font-style: normal; color: var(--fire); margin: 0 10px; }
 
 .contact { text-align: center; background: var(--ink); color: #f6efe3; border-bottom: none; padding: 120px 6%; }
 .contact .label { color: #9d968a; }
