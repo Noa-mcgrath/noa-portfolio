@@ -14,7 +14,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper) url("assets/elemental-world.png") center / cover no-repeat fixed; color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
 body:not(.entered) { overflow: hidden; }
 html:not(.js) body { overflow: auto; }
 a { color: inherit; }
@@ -89,7 +89,7 @@ p { margin: 0; }
 .skip-link { position: fixed; left: 12px; top: -100px; z-index: 10; padding: 12px; background: white; }
 .skip-link:focus { top: 12px; }
 
-.header { display: flex; justify-content: space-between; align-items: center; padding: 30px 6%; border-bottom: 1px solid var(--line); background: rgba(244, 241, 234, .72); backdrop-filter: blur(3px); }
+.header { display: flex; justify-content: space-between; align-items: center; padding: 30px 6%; border-bottom: 1px solid var(--line); background: rgba(244, 241, 234, .96); backdrop-filter: blur(3px); }
 .wordmark { font-family: Georgia, serif; font-size: 30px; font-weight: 700; letter-spacing: -.06em; text-decoration: none; }
 .wordmark i { font-style: normal; color: var(--fire); }
 .header nav { display: flex; gap: 34px; align-items: center; }
@@ -98,8 +98,10 @@ p { margin: 0; }
 .header nav .cta { padding: 11px 20px; border: 1px solid var(--ink); border-radius: 24px; transition: .2s; }
 .header nav .cta:hover { background: var(--ink); color: var(--paper); }
 
-.hero { padding: 110px 6% 90px; border-bottom: 1px solid var(--line); }
-.hero, main section { background: rgba(244, 241, 234, .32); backdrop-filter: blur(1px); }
+.hero { position: relative; isolation: isolate; padding: 110px 6% 170px; border-bottom: 1px solid var(--line); }
+.hero, main section { background: var(--paper); }
+.hero::after { content: ""; position: absolute; z-index: 0; pointer-events: none; left: 6%; right: 6%; bottom: 30px; height: 90px; border-radius: 12px; background: linear-gradient(to right, rgba(244, 241, 234, .15), transparent 20%, transparent 80%, rgba(244, 241, 234, .15)), url("assets/elemental-world.png") center 56% / cover no-repeat; opacity: .8; }
+.hero > * { position: relative; z-index: 1; }
 /* soft paper glow keeps text readable over the vivid background */
 .hero h1, .hero-label, .section-head .label, .section-head h2 { text-shadow: 0 0 6px var(--paper), 0 1px 12px var(--paper), 0 0 22px var(--paper), 0 0 34px var(--paper); }
 .hero-label { display: inline-block; padding: 9px 14px; border-radius: 20px; background: rgba(244, 241, 234, .72); }
@@ -218,7 +220,8 @@ footer i { font-style: normal; color: var(--mist); }
 @media (max-width: 760px) {
   .header { padding: 20px 6%; gap: 15px; }
   .header nav { gap: 14px 16px; flex-wrap: wrap; justify-content: flex-end; }
-  .hero { padding: 70px 6% 60px; }
+  .hero { padding: 70px 6% 145px; }
+  .hero::after { bottom: 20px; height: 72px; }
   .hero-row { margin-top: 40px; }
   .big-three { flex-direction: column; align-items: flex-start; gap: 8px; }
   main section { padding: 65px 6%; }
