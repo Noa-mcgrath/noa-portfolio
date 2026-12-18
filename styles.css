@@ -100,7 +100,7 @@ p { margin: 0; }
 
 .hero { position: relative; isolation: isolate; padding: 110px 6% 170px; border-bottom: 1px solid var(--line); }
 .hero, main section { background: var(--paper); }
-.hero::after { content: ""; position: absolute; z-index: 0; pointer-events: none; left: 6%; right: 6%; bottom: 30px; height: 90px; border-radius: 12px; background: linear-gradient(to right, rgba(244, 241, 234, .15), transparent 20%, transparent 80%, rgba(244, 241, 234, .15)), url("assets/elemental-world.png") center 56% / cover no-repeat; opacity: .8; }
+.hero::after { content: ""; position: absolute; z-index: 0; pointer-events: none; left: 6%; right: 6%; bottom: 30px; height: 90px; background: url("assets/portfolio-zodiac-divider.png") center / contain no-repeat; opacity: .85; }
 .hero > * { position: relative; z-index: 1; }
 /* soft paper glow keeps text readable over the vivid background */
 .hero h1, .hero-label, .section-head .label, .section-head h2 { text-shadow: 0 0 6px var(--paper), 0 1px 12px var(--paper), 0 0 22px var(--paper), 0 0 34px var(--paper); }
@@ -137,6 +137,13 @@ p { margin: 0; }
 html:not(.js) .sign-card { max-width: none; margin-left: 10px; padding: 13px 22px; border-color: var(--line); opacity: 1; visibility: visible; }
 
 main section { padding: 100px 6%; border-bottom: 1px solid var(--line); }
+/* one hand-drawn sign per section, tucked behind the heading */
+#work, #kind-words, #about { position: relative; isolation: isolate; overflow: hidden; padding-top: 135px; }
+#work::before, #kind-words::before, #about::before { content: ""; position: absolute; z-index: 0; pointer-events: none; top: -10px; right: 5%; width: 190px; height: 190px; background: center / 175% no-repeat; opacity: .6; }
+#work::before { background-image: url("assets/zodiac-aries.png"); }
+#kind-words::before { background-image: url("assets/zodiac-gemini.png"); }
+#about::before { background-image: url("assets/zodiac-capricorn.png"); background-size: 130%; top: 0; }
+#work > *, #kind-words > *, #about > * { position: relative; z-index: 1; }
 .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 55px; }
 .section-head .label { color: #5d574c; }
 .section-head .label b { color: var(--mist); margin-right: 10px; }
@@ -177,6 +184,16 @@ main section { padding: 100px 6%; border-bottom: 1px solid var(--line); }
 .fire-line .flame { font-family: Georgia, serif; font-size: 20px; color: var(--fire); }
 .fire-line p { font-size: 13px; letter-spacing: .05em; line-height: 1.6; }
 .fire-line p b { color: #ffb3a3; }
+
+/* all twelve signs in one quiet row; Noa's big three sit at full strength */
+.zodiac-band { padding: 70px 6% 80px; border-bottom: 1px solid var(--line); text-align: center; }
+.zodiac-band .label { color: #8d867a; }
+.zodiac-band .label i { font-style: normal; color: var(--mist); margin-right: 8px; }
+.zodiac-band ul { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 18px 2.2%; margin: 36px 0 0; padding: 0; list-style: none; }
+.zodiac-band li { flex: 0 0 auto; width: clamp(56px, 6vw, 84px); }
+.zodiac-band img { display: block; width: 100%; height: auto; opacity: .45; transition: opacity .25s ease, transform .25s ease; }
+.zodiac-band li.mine img { opacity: .95; }
+.zodiac-band li:hover img { opacity: 1; transform: translateY(-3px); }
 
 .review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 30px; }
 .review-card { display: flex; flex-direction: column; gap: 16px; padding: 32px 30px; border: 1px solid var(--line); border-radius: 18px; background: #faf8f2; }
@@ -225,12 +242,17 @@ footer i { font-style: normal; color: var(--mist); }
   .hero-row { margin-top: 40px; }
   .big-three { flex-direction: column; align-items: flex-start; gap: 8px; }
   main section { padding: 65px 6%; }
+  #work, #kind-words, #about { padding-top: 115px; }
+  #work::before, #kind-words::before, #about::before { top: -10px; right: -10px; width: 125px; height: 125px; opacity: .45; }
   .section-head { flex-direction: column; gap: 10px; align-items: start; margin-bottom: 40px; }
   .project-grid { grid-template-columns: 1fr; }
   .review-grid { grid-template-columns: 1fr; }
   .duality { grid-template-columns: 1fr; }
   .mood { padding: 35px 28px; }
   .fire-line { align-items: flex-start; }
+  .zodiac-band { padding: 50px 6% 60px; }
+  .zodiac-band ul { gap: 16px 5%; }
+  .zodiac-band li { width: 20%; }
 }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
