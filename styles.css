@@ -189,16 +189,18 @@ main section { padding: 100px 6%; border-bottom: 1px solid var(--line); }
 .zodiac-band { padding: 70px 6% 80px; border-bottom: 1px solid var(--line); text-align: center; }
 .zodiac-band .label { color: #8d867a; }
 .zodiac-band .label i { font-style: normal; color: var(--mist); margin-right: 8px; }
-.zodiac-band ul { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 22px 1.5%; margin: 52px 0 0; padding: 0; list-style: none; }
+.zodiac-band ul { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 22px 1.5%; margin: 66px 0 0; padding: 0; list-style: none; }
 .zodiac-band li { position: relative; flex: 0 0 auto; width: clamp(52px, 5.6vw, 84px); border-radius: 12px; outline-offset: 4px; }
 .zodiac-band img { display: block; width: 100%; height: auto; opacity: .45; transition: opacity .25s ease, transform .25s ease; }
 .zodiac-band li.mine img { opacity: .95; }
 .zodiac-band li:hover img, .zodiac-band li:focus-visible img { opacity: 1; transform: translateY(-3px); }
-/* name bubble: fades up from the sign on hover / keyboard focus */
-.zodiac-band li::after { content: attr(data-sign) / ""; position: absolute; left: 50%; bottom: calc(100% + 10px); z-index: 2; padding: 7px 12px; border-radius: 20px; background: var(--ink); color: #f6efe3; font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, 6px); transition: opacity .2s ease, transform .2s ease; }
+/* name + dates bubble: fades up from the sign on hover / keyboard focus */
+.zodiac-band .tip { position: absolute; left: 50%; bottom: calc(100% + 10px); z-index: 2; display: grid; gap: 3px; padding: 8px 13px 9px; border-radius: 14px; background: var(--ink); color: #c9c1b2; font-size: 10px; letter-spacing: .06em; line-height: 1.2; white-space: nowrap; text-align: center; pointer-events: none; opacity: 0; transform: translate(-50%, 6px); transition: opacity .2s ease, transform .2s ease; }
+.zodiac-band .tip b { display: block; color: #f6efe3; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
 .zodiac-band li::before { content: ""; position: absolute; left: 50%; bottom: calc(100% + 4px); z-index: 2; border: 6px solid transparent; border-top-color: var(--ink); border-bottom: 0; pointer-events: none; opacity: 0; transform: translate(-50%, 6px); transition: opacity .2s ease, transform .2s ease; }
-.zodiac-band li:hover::after, .zodiac-band li:hover::before, .zodiac-band li:focus-visible::after, .zodiac-band li:focus-visible::before { opacity: 1; transform: translate(-50%, 0); }
-.zodiac-band li.mine::after { background: var(--fire); color: #2a0d06; }
+.zodiac-band li:hover .tip, .zodiac-band li:hover::before, .zodiac-band li:focus-visible .tip, .zodiac-band li:focus-visible::before { opacity: 1; transform: translate(-50%, 0); }
+.zodiac-band li.mine .tip { background: var(--fire); color: #5a2416; }
+.zodiac-band li.mine .tip b { color: #2a0d06; }
 .zodiac-band li.mine::before { border-top-color: var(--fire); }
 
 .review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 30px; }
