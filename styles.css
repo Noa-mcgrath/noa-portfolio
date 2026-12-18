@@ -1,3 +1,14 @@
+@charset "UTF-8";
+/* Self-hosted type: Cinzel for headings, Raleway for everything else.
+   font-display: swap shows the Georgia / Arial fallbacks instantly if the files are slow or blocked. */
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/cinzel-400.woff2") format("woff2"); }
+@font-face { font-family: 'Cinzel'; font-style: normal; font-weight: 600; font-display: swap; src: url("assets/fonts/cinzel-600.woff2") format("woff2"); }
+@font-face { font-family: 'Raleway'; font-style: normal; font-weight: 300; font-display: swap; src: url("assets/fonts/raleway-300.woff2") format("woff2"); }
+@font-face { font-family: 'Raleway'; font-style: italic; font-weight: 300; font-display: swap; src: url("assets/fonts/raleway-300-italic.woff2") format("woff2"); }
+@font-face { font-family: 'Raleway'; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/raleway-400.woff2") format("woff2"); }
+@font-face { font-family: 'Raleway'; font-style: normal; font-weight: 600; font-display: swap; src: url("assets/fonts/raleway-600.woff2") format("woff2"); }
+@font-face { font-family: 'Raleway'; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/raleway-700.woff2") format("woff2"); }
+
 :root {
   color-scheme: light;
   --paper: #f4f1ea;      /* capricorn stone */
@@ -10,17 +21,21 @@
   --moss: #6b7c50;       /* capricorn earthy green */
   --moss-deep: #46532f;  /* darker moss for text on the open background */
   --moss-soft: #e3e8d7;  /* capricorn pale green */
+  --serif: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --sans: 'Raleway', Arial, Helvetica, sans-serif;
 }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); }
 body:not(.entered) { overflow: hidden; }
 html:not(.js) body { overflow: auto; }
 a { color: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button:focus-visible, a:focus-visible { outline: 3px solid var(--fire); outline-offset: 5px; }
-h1, h2, h3 { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.04em; }
+h1, h2, h3 { margin: 0; font-family: var(--serif); font-weight: 400; letter-spacing: .02em; }
+/* Cinzel has no italic and its lowercase is small caps, so emphasis is carried by colour alone */
+h1 em, h2 em, h3 em, .hero h1 .soft { font-style: normal; }
 p { margin: 0; }
 .label { font-size: 10px; font-weight: 700; letter-spacing: .22em; }
 
@@ -90,7 +105,7 @@ p { margin: 0; }
 .skip-link:focus { top: 12px; }
 
 .header { display: flex; justify-content: space-between; align-items: center; padding: 30px 6%; border-bottom: 1px solid var(--line); background: rgba(244, 241, 234, .96); backdrop-filter: blur(3px); }
-.wordmark { font-family: Georgia, serif; font-size: 30px; font-weight: 700; letter-spacing: -.06em; text-decoration: none; }
+.wordmark { font-family: var(--serif); font-size: 24px; font-weight: 600; letter-spacing: .04em; text-decoration: none; }
 .wordmark i { font-style: normal; color: var(--fire); }
 .header nav { display: flex; gap: 34px; align-items: center; }
 .header nav a { text-decoration: none; font-size: 11px; font-weight: 700; letter-spacing: .14em; }
@@ -108,7 +123,7 @@ p { margin: 0; }
 .hero-row > p { padding: 16px 19px; border-radius: 14px; background: rgba(244, 241, 234, .78); color: #555047; }
 .hero .label { color: #8d867a; display: flex; align-items: center; gap: 12px; }
 .hero .label b { color: var(--mist); font-size: 14px; }
-.hero h1 { margin: 30px 0 0; font-size: clamp(54px, 7.2vw, 118px); line-height: 1.02; }
+.hero h1 { margin: 30px 0 0; font-size: clamp(38px, 5.6vw, 92px); line-height: 1.12; }
 .hero h1 .fire { color: var(--fire); }
 .hero h1 .soft { font-style: italic; color: var(--mist); }
 .hero h1 .earth { color: var(--moss-deep); }
@@ -147,7 +162,7 @@ main section { padding: 100px 6%; border-bottom: 1px solid var(--line); }
 .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 55px; }
 .section-head .label { color: #5d574c; }
 .section-head .label b { color: var(--mist); margin-right: 10px; }
-.section-head h2 { font-size: clamp(38px, 4.4vw, 64px); }
+.section-head h2 { font-size: clamp(28px, 3.5vw, 50px); line-height: 1.15; }
 .section-head h2 em { color: var(--mist); }
 
 .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 30px; }
@@ -159,7 +174,7 @@ main section { padding: 100px 6%; border-bottom: 1px solid var(--line); }
 .site-preview .placeholder b { color: var(--mist); margin-left: 8px; }
 .card-body { display: flex; flex: 1; flex-direction: column; gap: 11px; padding: 24px 26px 26px; }
 .card-body .num { color: var(--mist); }
-.card-body h3 { font-size: clamp(23px, 2.4vw, 30px); }
+.card-body h3 { font-size: clamp(18px, 1.9vw, 24px); }
 .card-body .desc { color: #6d675c; font-size: 13px; line-height: 1.7; }
 .card-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 12px; }
 .card-links a { padding: 11px 18px; border-radius: 22px; text-decoration: none; font-size: 10px; font-weight: 700; letter-spacing: .14em; transition: .2s; }
@@ -174,7 +189,7 @@ main section { padding: 100px 6%; border-bottom: 1px solid var(--line); }
 .mood.builder { background: var(--moss-soft); border-color: transparent; }
 .mood .label { color: #8d867a; }
 .mood.dreamer .label { color: #5d67a0; }
-.mood h3 { margin: 16px 0 14px; font-size: clamp(26px, 3vw, 40px); }
+.mood h3 { margin: 16px 0 14px; font-size: clamp(20px, 2.3vw, 30px); line-height: 1.2; }
 .mood.dreamer h3 em { color: var(--mist); }
 .mood p { color: #6d675c; font-size: 14px; line-height: 1.8; max-width: 330px; }
 .mood .glyph { position: absolute; right: 28px; top: 28px; font-family: Georgia, serif; font-size: 34px; color: var(--mist); }
@@ -206,7 +221,7 @@ main section { padding: 100px 6%; border-bottom: 1px solid var(--line); }
 .review-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 30px; }
 .review-card { display: flex; flex-direction: column; gap: 16px; padding: 32px 30px; border: 1px solid var(--line); border-radius: 18px; background: #faf8f2; }
 .review-card .num { color: var(--mist); }
-.review-card blockquote { margin: 0; font-family: Georgia, serif; font-size: clamp(19px, 2vw, 24px); line-height: 1.4; }
+.review-card blockquote { margin: 0; font-family: var(--sans); font-weight: 300; font-style: italic; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.5; }
 .review-card blockquote::before { content: "“"; color: var(--mist); }
 .review-card blockquote::after { content: "”"; color: var(--mist); }
 .review-card .reviewer { margin-top: auto; padding-top: 10px; color: #8d867a; font-size: 10px; font-weight: 700; letter-spacing: .22em; }
@@ -226,7 +241,7 @@ main section { padding: 100px 6%; border-bottom: 1px solid var(--line); }
 .contact { text-align: center; background: var(--ink); color: #f6efe3; border-bottom: none; padding: 120px 6%; }
 .contact .label { color: #9d968a; }
 .contact .label i { font-style: normal; color: var(--fire); margin-right: 8px; }
-.contact h2 { margin: 24px 0 18px; font-size: clamp(44px, 6vw, 86px); line-height: 1; }
+.contact h2 { margin: 24px 0 18px; font-size: clamp(32px, 4.6vw, 66px); line-height: 1.12; }
 .contact h2 em { color: var(--mist); }
 .contact h2 .fire { color: var(--fire); }
 .contact p { color: #b7b0a2; font-size: 14px; }
@@ -237,7 +252,7 @@ main section { padding: 100px 6%; border-bottom: 1px solid var(--line); }
 .contact-dialog::backdrop { background: rgba(33, 30, 25, .55); backdrop-filter: blur(4px); }
 .contact-dialog .label { color: #6d675c; }
 .contact-dialog .label i { font-style: normal; color: var(--fire); margin-right: 8px; }
-.contact-dialog h3 { margin: 16px 0 28px; font-size: 32px; }
+.contact-dialog h3 { margin: 16px 0 28px; font-size: 24px; }
 .contact-dialog h3 em { color: var(--mist); }
 .contact-links { display: flex; flex-direction: column; gap: 12px; }
 .contact-links a { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 16px 22px; border: 1px solid var(--line); border-radius: 40px; background: #fff; text-decoration: none; font-size: 13px; transition: .2s; }
